@@ -4,7 +4,7 @@
 
 - 首次安装运行 `npm ci`。
 - 本机预览运行 `npm run dev`，打开提示地址下的 `/ink/`。修改原稿后重新运行，以刷新聚合副本和目录。
-- 发布前运行 `npm run build` 和 `npm run preview`。构建产物位于 site/.vitepress/dist，部署路径为 /ink/。当前未配置自动发布。
+- 发布前运行 `npm run build` 和 `npm run preview`。构建产物位于 site/.vitepress/dist，部署路径为 /ink/。在仓库 Settings → Pages 中选择 GitHub Actions 后，推送到 main 会自动发布到 https://shhcy.github.io/ink/ 。也可在 Actions → Deploy ink to Pages 手动运行。
 
 ## 数据源
 
