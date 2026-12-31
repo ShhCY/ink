@@ -1,0 +1,1 @@
+{"name":"ink","private":true,"type":"module","scripts":{"dev":"node scripts/prepare.mjs --local && vitepress dev site","build":"node scripts/prepare.mjs && vitepress build site","preview":"vitepress preview site"},"devDependencies":{"vitepress":"1.6.4","vue":"^3.5.0","lucide-vue-next":"^1.0.0"}}

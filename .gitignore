@@ -1,0 +1,7 @@
+node_modules/
+.cache/
+site/content/
+site/.vitepress/dist/
+site/.vitepress/cache/
+sources.local.json
+.env*
