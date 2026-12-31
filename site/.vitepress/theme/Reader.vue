@@ -20,7 +20,8 @@ function apply(){
  const style=document.documentElement.style
  style.setProperty('--reading-size',prefs.size+'px')
  style.setProperty('--leading',String(prefs.line))
- style.setProperty('--measure',prefs.width+'px')
+ // Preserve the three saved width presets while adapting to larger displays.
+ style.setProperty('--measure',prefs.width===570?'570px':prefs.width===880?'100%':'clamp(700px,60vw,1440px)')
  save('prefs',prefs)
 }
 function toggle(){
