@@ -1,3 +1,4 @@
+import {scan} from "./tree.mjs"
 import fs from 'node:fs'
 import path from 'node:path'
 import {execFileSync} from 'node:child_process'
@@ -52,7 +53,8 @@ for(const [i,s] of sources.entries()){
  if(process.cwd()===real||process.cwd().startsWith(real+path.sep)||real.startsWith(path.resolve("site")+path.sep))fail("数据源不能包含工程或来自生成目录")
  copy(root,safe(s.target))
 }
-fs.writeFileSync(path.join(stage,'index.md'),'---\ntitle: 知识目录\noutline: false\nsearch: false\n---\n\n# 知识目录\n\n<Directory />\n')
+const tree=scan(stage)
+fs.writeFileSync(path.join(stage,'index.md'),'---\nlayout: page\ntitle: 首页\nsidebar: false\noutline: false\nsearch: false\n---\n\n<Directory />\n')
 fs.rmSync('site/content',{recursive:true,force:true})
 fs.renameSync(stage,'site/content')
-fs.mkdirSync('site/content/public');fs.copyFileSync('scripts/nib.svg','site/content/public/nib.svg')
+fs.writeFileSync('.cache/tree.json',JSON.stringify(tree))

@@ -11,13 +11,13 @@ watch(url,()=>{if(includes(node)&&url.value!=='/')open.value=true},{immediate:tr
 </script>
 <template>
 <div class="branch">
-<div class="entry" :class="{active:(!node.items||node.index)&&url===node.link}">
+<div class="entry" :class="{active:url===node.link}">
 <button v-if="node.items?.length" :aria-expanded="open" :aria-label="node.text" @click="open=!open"><ChevronRight :size="15" :class="{down:open}"/></button>
-<a :href="withBase(node.link)" :aria-current="url===node.link&&!node.items?'page':undefined" @click="node.items&&(open=true)">
+<a :href="withBase(node.link)" :aria-current="url===node.link?'page':undefined" @click="node.items&&(open=true)">
 <component :is="node.items?Folder:FileText" :size="17" :stroke-width="1.65"/>{{node.text}}</a>
 </div>
 <div v-if="open&&node.items" class="children">
-<Branch v-for="child in node.items" :key="child.text" :node="child"/>
+<Branch v-for="child in node.items" :key="child.link" :node="child"/>
 </div>
 </div>
 </template>
